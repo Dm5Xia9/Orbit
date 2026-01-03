@@ -1,0 +1,47 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Orbit", "src\Orbit\Orbit.csproj", "{476A580F-94CF-4507-A466-582802C6FD2C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Orbit.MediatR", "src\Orbit.MediatR\Orbit.MediatR.csproj", "{9ABAB9AA-1F42-4CB3-8706-3372E498ABAC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{020F0704-042C-4B9A-B3C8-1C875635D700}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "examples", "examples", "{31A2670D-EFB5-4E36-B490-46CF9DE32D39}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppHost1", "examples\TwoMicroservices\AppHost1\AppHost1.csproj", "{8FF2B9F2-72EC-47BC-95F1-14373BA38B70}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Orbit.Redis", "src\Orbit.Redis\Orbit.Redis.csproj", "{EF772D6C-088F-43E9-A8A7-1383E8EE717E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Orbit.Http", "src\Orbit.Http\Orbit.Http.csproj", "{8244508D-96CA-4719-88E2-F0ED722B2DFD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{476A580F-94CF-4507-A466-582802C6FD2C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{476A580F-94CF-4507-A466-582802C6FD2C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{476A580F-94CF-4507-A466-582802C6FD2C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{476A580F-94CF-4507-A466-582802C6FD2C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9ABAB9AA-1F42-4CB3-8706-3372E498ABAC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9ABAB9AA-1F42-4CB3-8706-3372E498ABAC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9ABAB9AA-1F42-4CB3-8706-3372E498ABAC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9ABAB9AA-1F42-4CB3-8706-3372E498ABAC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8FF2B9F2-72EC-47BC-95F1-14373BA38B70}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8FF2B9F2-72EC-47BC-95F1-14373BA38B70}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8FF2B9F2-72EC-47BC-95F1-14373BA38B70}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8FF2B9F2-72EC-47BC-95F1-14373BA38B70}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF772D6C-088F-43E9-A8A7-1383E8EE717E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF772D6C-088F-43E9-A8A7-1383E8EE717E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF772D6C-088F-43E9-A8A7-1383E8EE717E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF772D6C-088F-43E9-A8A7-1383E8EE717E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8244508D-96CA-4719-88E2-F0ED722B2DFD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8244508D-96CA-4719-88E2-F0ED722B2DFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8244508D-96CA-4719-88E2-F0ED722B2DFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8244508D-96CA-4719-88E2-F0ED722B2DFD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{8FF2B9F2-72EC-47BC-95F1-14373BA38B70} = {31A2670D-EFB5-4E36-B490-46CF9DE32D39}
+	EndGlobalSection
+EndGlobal
