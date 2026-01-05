@@ -11,14 +11,14 @@ namespace Orbit.MediatR;
 
 public class LocalHandlersStorage : ILocalHandlersStorage
 {
-    private readonly MeshTopologyOptions _meshTopologyOptions;
+    private readonly MediatROptions _mediatROptions;
     private readonly List<MeshNodeHandlerInfo> _meshNodeHandlers;
     private readonly HashSet<Type> _existHandlers;
-    public LocalHandlersStorage(MeshTopologyOptions meshTopologyOptions)
+    public LocalHandlersStorage(MediatROptions mediatROptions)
     {
-        _meshTopologyOptions = meshTopologyOptions;
+        _mediatROptions = mediatROptions;
 
-        _existHandlers = meshTopologyOptions
+        _existHandlers = mediatROptions
                   .Assemblies.SelectMany(p => p.GetTypes()
                   .Where(t => t.IsClass && !t.IsAbstract &&
                               t.GetInterfaces().Any(i => i.IsGenericType &&
@@ -28,7 +28,7 @@ public class LocalHandlersStorage : ILocalHandlersStorage
 
         var handlers = GetAllAvailableHandlers()
             .ToHashSet();
-        _meshNodeHandlers = _meshTopologyOptions
+        _meshNodeHandlers = mediatROptions
             .Assemblies.SelectMany(p => p
                .GetTypes()
                .Select(p => new { Type = p, Attribute = (p.GetCustomAttribute(typeof(DistributedRequestAttribute), false) as DistributedRequestAttribute)! })
@@ -46,7 +46,7 @@ public class LocalHandlersStorage : ILocalHandlersStorage
     
     public bool HandlerExist<TRequest, TResponse>()
     {
-        var handlerType = typeof(IRequestHandler<>)
+        var handlerType = typeof(IRequestHandler<,>)
             .MakeGenericType(typeof(TRequest), typeof(TResponse));
         
         return _existHandlers.Any(handlerType.IsAssignableFrom);
@@ -69,7 +69,7 @@ public class LocalHandlersStorage : ILocalHandlersStorage
 
     public ImmutableArray<string> GetAllAvailableHandlers()
     {
-        return _meshTopologyOptions.Assemblies
+        return _mediatROptions.Assemblies
             .SelectMany(p => GetAllAvailableHandlers(p))
             .ToImmutableArray();
     }

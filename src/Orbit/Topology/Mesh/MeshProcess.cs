@@ -1,9 +1,8 @@
 // Licensed to the Diagramm (ООО "ПЛАНИТ") under one or more agreements.
 
 using Microsoft.Extensions.Hosting;
-using Orbit.Redis;
+using Microsoft.Extensions.Options;
 using Orbit.Topology;
-using Orbit.Topology.Mesh;
 
 namespace Orbit.Topology.Mesh;
 
@@ -16,9 +15,9 @@ internal class MeshProcess : IHostedService
     private readonly ILocalHandlersStorage _localHandlersStorage;
     private Task? _task;
     private readonly object _lock = new();
-    public MeshProcess(MeshTopologyOptions meshTopologyOptions, IGlobalBuffer globalBuffer, ServiceMeshStorage serviceMeshStorage, ILocalHandlersStorage localHandlersStorage)
+    public MeshProcess(IOptions<MeshTopologyOptions> meshTopologyOptions, IGlobalBuffer globalBuffer, ServiceMeshStorage serviceMeshStorage, ILocalHandlersStorage localHandlersStorage)
     {
-        _meshTopologyOptions = meshTopologyOptions;
+        _meshTopologyOptions = meshTopologyOptions.Value;
         _globalBuffer = globalBuffer;
         _serviceMeshStorage = serviceMeshStorage;
         _cancellationTokenSource = new CancellationTokenSource();

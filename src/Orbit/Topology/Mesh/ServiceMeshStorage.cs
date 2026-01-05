@@ -2,6 +2,7 @@
 
 using System.Collections.Immutable;
 using System.Diagnostics;
+using Microsoft.Extensions.Options;
 
 namespace Orbit.Topology.Mesh;
 
@@ -9,9 +10,9 @@ internal class ServiceMeshStorage
 {
     private readonly MeshTopologyOptions _meshTopologyOptions;
     private readonly object _lock = new();
-    public ServiceMeshStorage(MeshTopologyOptions meshTopologyOptions)
+    public ServiceMeshStorage(IOptions<MeshTopologyOptions> meshTopologyOptions)
     {
-        _meshTopologyOptions = meshTopologyOptions;
+        _meshTopologyOptions = meshTopologyOptions.Value;
     }
 
     public void Reset(ServiceMesh serviceMesh)

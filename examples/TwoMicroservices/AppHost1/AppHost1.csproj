@@ -8,4 +8,9 @@
         <UserSecretsId>0802278a-bdf1-4085-8440-eb69104d6e74</UserSecretsId>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\Host.Api\Host.Api.csproj" />
+      <ProjectReference Include="..\One.Api\One.Api.csproj" />
+    </ItemGroup>
+
 </Project>

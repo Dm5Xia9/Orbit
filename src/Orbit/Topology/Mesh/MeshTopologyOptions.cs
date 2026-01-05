@@ -3,12 +3,11 @@
 
 namespace Orbit.Topology.Mesh;
 
-public class MeshTopologyOptions : TopologyOptions
+public class MeshTopologyOptions
 {
     public MeshNodeType NodeType { get; set; } = MeshNodeType.Cluster;
-    public string ConsensusRedisConnectionString { get; set; } = string.Empty;
-    public required Uri ExternalUrl { get; set; }
-    public Uri? HubUrl { get; set; }
+    public required string ExternalUrl { get; set; }
+    public string? HubUrl { get; set; } 
     public required string HubName { get; set; }
     public int TimeoutSeconds { get; set; }
     public int MeshPort { get; set; }

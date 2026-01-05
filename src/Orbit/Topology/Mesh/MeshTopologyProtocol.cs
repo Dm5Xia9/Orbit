@@ -2,6 +2,7 @@
 
 using System.Collections.Immutable;
 using System.Diagnostics;
+using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
 using Orbit.Interceptors;
 using Orbit.Tiers;
@@ -21,13 +22,13 @@ internal class MeshTopologyProtocol : ITopologyProtocol
         ServiceMeshStorage serviceMeshStorage,
         ITransportSender transportProtocol,
         IEnumerable<IOrbitSenderInterceptor> interceptors,
-        MeshTopologyOptions meshTopologyOptions,
+        IOptions<MeshTopologyOptions> meshTopologyOptions,
         ITierContext tierContext)
     {
         _serviceMeshStorage = serviceMeshStorage;
         _transportProtocol = transportProtocol;
         _interceptors = interceptors;
-        _meshTopologyOptions = meshTopologyOptions;
+        _meshTopologyOptions = meshTopologyOptions.Value;
         _tierContext = tierContext;
     }
 

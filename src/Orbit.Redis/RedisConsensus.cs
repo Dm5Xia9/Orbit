@@ -1,6 +1,7 @@
 // Licensed to the Diagramm (ООО "ПЛАНИТ") under one or more agreements.
 
 using System.Text.Json;
+using Microsoft.Extensions.Options;
 using Orbit.Topology.Mesh;
 using StackExchange.Redis;
 
@@ -8,13 +9,13 @@ namespace Orbit.Redis;
 
 internal class RedisConsensus : IGlobalBuffer
 {
-    private readonly MeshTopologyOptions _meshTopologyOptions;
+    private readonly RedisOptions _redisOptions;
     private readonly IConnectionMultiplexer _redis;
 
-    public RedisConsensus(MeshTopologyOptions meshTopologyOptions)
+    public RedisConsensus(IOptions<RedisOptions> redisOptions)
     {
-        _meshTopologyOptions = meshTopologyOptions;
-        _redis = ConnectionMultiplexer.Connect(_meshTopologyOptions.ConsensusRedisConnectionString!);
+        _redisOptions = redisOptions.Value;
+        _redis = ConnectionMultiplexer.Connect(_redisOptions.ConsensusRedisConnectionString!);
     }
 
     public void PublishMessage<T>(string channel, T message)

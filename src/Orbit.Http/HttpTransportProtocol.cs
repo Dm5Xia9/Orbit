@@ -26,15 +26,20 @@ public class HttpTransportProtocol : ITransportListener
    
     public void Listen(WebApplication app, IServiceProvider originalServiceProvider)
     {
-        app.MapPost("/gate", async (HttpContext ctx, [FromBody] HttpInputPacket packet) =>
+        app.MapPost("/gate", async (HttpContext ctx, [FromServices] OrbitJsonService json) =>
         {
+            using var reader = new StreamReader(ctx.Request.Body);
+            var body = await reader.ReadToEndAsync();
+
+            var packet = json.DeserializeObject<HttpInputPacket>(body);
+            
             using var scope = originalServiceProvider.CreateScope();
 
             var tierContext = scope.ServiceProvider.GetService<ITierContext>();
             if (tierContext != null)
             {
                 tierContext.Tier = packet.Tier;
-            }
+            } 
 
             var executors = scope.ServiceProvider.GetService<IEnumerable<IPacketExecutor>>();
             var interceptors = scope.ServiceProvider.GetService<IEnumerable<IOrbitListenerInterceptor>>();
@@ -86,7 +91,7 @@ public class HttpTransportSender : ITransportSender
         var packet = CreatePacket(request);
 
         var packetJson = _orbitJsonService.SerializeObject(packet);
-
+    
         var resultPacketResponse = await httpClient.PostAsync("/gate", new StringContent(packetJson, Encoding.UTF8, "application/json"));
         if (resultPacketResponse.IsSuccessStatusCode == false)
         {
@@ -106,8 +111,8 @@ public class HttpTransportSender : ITransportSender
         {
             Tier = _tierContext.Tier,
             Headers = request.Headers,
-            Data = _orbitJsonService.SerializeObject(request),
-            Type = request.GetType().AssemblyQualifiedName ?? throw new InvalidOperationException(),
+            Data = _orbitJsonService.SerializeObject(request.RequestObject),
+            Type = request.RequestObject.GetType().AssemblyQualifiedName ?? throw new InvalidOperationException(),
         };
         return packet;
     }
